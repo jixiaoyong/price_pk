@@ -199,9 +199,10 @@
         <!-- Mode Selector -->
         <CategoryTabs />
 
-        <!-- Goods List -->
+        <!-- Goods List：按分类 key 整组替换，避免切换重量/体积时旧项离场与新项入场叠成 4 张 -->
         <div class="space-y-4 overflow-visible">
-          <TransitionGroup enter-active-class="transition-all duration-300 ease-out"
+          <TransitionGroup :key="store.currentCategoryIndex"
+            enter-active-class="transition-all duration-300 ease-out"
             leave-active-class="transition-all duration-200 ease-in absolute w-full"
             enter-from-class="opacity-0 translate-y-4" leave-to-class="opacity-0 -translate-x-4"
             move-class="transition-all duration-300 ease-in-out">
